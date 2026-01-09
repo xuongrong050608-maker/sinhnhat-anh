@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎂 Happy birthday anh lớn 🎉</title>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #ffc0da;
+      font-family: "Comic Sans MS", cursive;
+    }
+
+    .main-text {
+      position: absolute;
+      top: 35%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255,255,255,0.75);
+      padding: 20px 30px;
+      border-radius: 20px;
+      font-size: 28px;
+      color: #ff4081;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      z-index: 10;
+      max-width: 90%;
+    }
+
+    .sticker {
+      position: absolute;
+      font-size: 50px;
+      cursor: pointer;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh); opacity: 1; }
+      100% { transform: translateY(-120px); opacity: 0.8; }
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff5fa2;
+      font-size: 16px;
+      animation: heartFloat linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes heartFloat {
+      0% { transform: translateY(100vh); }
+      100% { transform: translateY(-100px); }
+    }
+
+    .message {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 15px 20px;
+      border-radius: 15px;
+      font-size: 18px;
+      color: #ff4081;
+      display: none;
+      z-index: 20;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      max-width: 90%;
+      word-wrap: break-word;
+      text-align: center;
+    }
+
+    .message button {
+      margin-top: 10px;
+      padding: 6px 18px;
+      border: none;
+      border-radius: 12px;
+      background: #ff8fbf;
+      color: white;
+      cursor: pointer;
+      font-family: "Comic Sans MS", cursive;
+    }
+
+    .music-btn {
+      position: fixed;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 20px;
+      border: none;
+      border-radius: 15px;
+      background: #ff4081;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      z-index: 30;
+      font-family: "Comic Sans MS", cursive;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NHẠC NỀN -->
+  <audio id="bg-music" loop>
+    <source src="nguoi_dau_tien.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" onclick="playMusic()">Bật nhạc 🎶</button>
+
+  <div class="main-text">
+    Anh có muốn nhận quà khong??? <br>
+    Nhấn zô mấy cái sticker đi 💖
+  </div>
+
+  <div class="message" id="popup">
+    <div id="popupText"></div>
+    <button onclick="closePopup()">Đóng</button>
+  </div>
+
+  <script>
+    function playMusic() {
+      const music = document.getElementById('bg-music');
+      music.volume = 0.5;
+      music.play();
+    }
+
+    const stickers = [
+      { icon: "✨", text: "Chúc anh tuổi mới luôn thành công, tự tin, rực rỡ và phong cách nhé ^^" },
+      { icon: "🎀", text: "Mong mọi điều trong cuộc sống này sẽ nhẹ nhàng đến với anh theo cách đáng iu nhất (như em chẳng hạn) :3" },
+      { icon: "🎁", text: "Chúc anh luôn vui vẻ, tích cực và tràn đầy năng lượng mỗi ngày <3" },
+      { icon: "🎈", text: "Nhắn riêng anh nè: hãy quan tâm bản thân mình nhiều hơn, trước khi lo cho người khác, kể cả em :>" },
+      { icon: "🧸", text: "Chúc anh sinh nhật thật ấm áp, yêu thương và hạnh phúc nha ><" }
+    ];
+
+    let stickerCount = 0;
+    let usedStickers = [];
+
+    function createSticker() {
+      if (stickerCount >= 5) return;
+
+      const available = stickers.filter(s => !usedStickers.includes(s.icon));
+      if (available.length === 0) return;
+
+      const s = available[Math.floor(Math.random() * available.length)];
+      usedStickers.push(s.icon);
+
+      const div = document.createElement("div");
+      div.className = "sticker";
+      div.innerText = s.icon;
+      div.style.left = Math.random() * 90 + "vw";
+      div.style.animationDuration = (6 + Math.random() * 4) + "s";
+
+      div.onclick = () => showPopup(s.text);
+
+      document.body.appendChild(div);
+      stickerCount++;
+
+      setTimeout(() => {
+        div.remove();
+        stickerCount--;
+        usedStickers = usedStickers.filter(i => i !== s.icon);
+      }, 10000);
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (8 + Math.random() * 5) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 12000);
+    }
+
+    function showPopup(text) {
+      document.getElementById("popupText").innerText = text;
+      document.getElementById("popup").style.display = "block";
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+
+    setInterval(createSticker, 2000); // chậm hơn để đỡ lag trên mobile
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
